@@ -10,11 +10,13 @@ const product = mongoose.Schema({
     },
     categoryId: {
         type: mongoose.Schema.Types.String,
-        ref: "category"
+        ref: "category",
+        require:true
     },
      subcategoryId: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: "Subcategory"
+    ref: "Subcategory",
+    require:true
   }
 })
 

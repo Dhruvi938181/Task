@@ -6,19 +6,21 @@
     <title>Document</title>
   </head>
   <body>
-    <h1>Subcategories</h1>
+   <h1>Subcategory</h1>
 
-    <form action="/subcategory" method="post">
-     <select name="categoryId" required>
-  <option value="">Select Category</option>
-  <% categories.forEach(cat => { %>
-    <option value="<%= cat._id %>"><%= cat.title %></option>
-  <% }) %>
-</select>
+<form action="/subcategory" method="post">
+  <input type="text" name="title" placeholder="Enter Subcategory" required>
 
-      <input type="text" name="title" placeholder="Enter Subcategory" required />
-      <input type="submit" value="Add Subcategory" />
-    </form>
+  <select name="categoryId" required>
+    <option value="">Select Category</option>
+    <% categories.forEach(cat => { %>
+      <option value="<%= cat._id %>"><%= cat.title %></option>
+    <% }) %>
+  </select>
+
+  <input type="submit" value="Add Subcategory">
+</form>
+
 
     <table border="1" cellpadding="5">
       <thead>

@@ -23,11 +23,16 @@
 
       <!-- Subcategory (NO JS) -->
       <select name="subcategoryId" required>
-        <option value="">Select Subcategory</option>
-        <% subcategories.forEach(sub => { %>
-        <option value="<%= sub._id %>"><%= sub.title %> ( <%= sub.categoryId.title %> )</option>
-        <% }) %>
-      </select>
+  <option value="">Select Subcategory</option>
+
+  <% subcategories.forEach(sub => { %>
+    <option value="<%= sub._id %>">
+      <%= sub.title %>
+      (<%= sub.categoryId && sub.categoryId.title ? sub.categoryId.title : "No Category" %>)
+    </option>
+  <% }) %>
+</select>
+
 
       <input type="file" name="image" />
       <input type="submit" />
@@ -38,6 +43,7 @@
         <th>Title</th>
         <th>Price</th>
         <th>category</th>
+        <th>Subcategory</th>
         <th>Image</th>
       </tr>
 
@@ -48,6 +54,8 @@
         </td>
         <td><%= el.price%></td>
         <td><%= el.categoryId?.title %></td>
+        <td><%= el.subcategoryId?.title %></td>
+
 
         <td>
           <img src="<%= el.image %>" height="100px" width="100px" alt="" />

@@ -9,8 +9,8 @@ const addSubcat = async (req, res) => {
 
 // Get all subcategories
 const getSubcat = async (req, res) => {
-  const categories = await Category.find();        // 👈 MUST
-  const subcategories = await Subcategory.find()
+  const categories = await Category.find({});        // 👈 MUST
+  const subcategories = await Subcategory.find({})
     .populate("categoryId");
 
   res.render("Subcategory", {
